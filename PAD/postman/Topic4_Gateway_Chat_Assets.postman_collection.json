@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Topic4_Gateway_Chat_Assets",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Chat - Create Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/chat/room",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "room"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"general\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Chat - List Rooms",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/chat/rooms",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "rooms"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chat - Send Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/chat/send",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "send"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomId\": \"<ROOM_ID>\",\n  \"sender\": \"Ovidiu\",\n  \"text\": \"hello from gateway\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Chat - Roll Dice",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/chat/roll",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "chat",
+            "roll"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomId\": \"<ROOM_ID>\",\n  \"sender\": \"Ovidiu\",\n  \"sides\": 20,\n  \"count\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Assets - Upload",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "{{baseUrl}}/assets/upload",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assets",
+            "upload"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "uploader",
+              "value": "Ovidiu",
+              "type": "text"
+            },
+            {
+              "key": "tags",
+              "value": "map,token",
+              "type": "text"
+            },
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Assets - List",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/assets",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "assets"
+          ]
+        }
+      }
+    }
+  ]
+}

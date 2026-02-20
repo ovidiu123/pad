@@ -1,0 +1,21 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'gateway'
+    static_configs:
+      - targets: ['gateway:5000']
+
+  - job_name: 'chat-service'
+    static_configs:
+      - targets: 
+        - 'chat-service-1:8080'
+        - 'chat-service-2:8080'
+        - 'chat-service-3:8080'
+
+  - job_name: 'asset-management-service'
+    static_configs:
+      - targets:
+        - 'asset-management-service-1:8080'
+        - 'asset-management-service-2:8080'
+        - 'asset-management-service-3:8080'
